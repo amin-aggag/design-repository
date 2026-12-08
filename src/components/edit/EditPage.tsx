@@ -44,7 +44,7 @@ export function EditPage() {
   };
 
   const isWindowSizeTabletOrMobile = useTabletOrMobileQuery();
-  const [isViewingAnnotations, setIsViewingAnnotations] = useState(true);
+  const [isViewingAnnotations, setIsViewingAnnotations] = useState(false);
   const toggleAnnotationView = () => setIsViewingAnnotations((prev) => !prev);
   const [annotations, setAnnotations] = useState<Annotation[]>(annotationsListSample);
   const [activeAnnotationId, setActiveAnnotationId] = useState<string | null>(null);
@@ -56,6 +56,8 @@ export function EditPage() {
       ),
     );
   };
+
+  const mobileAnnotationsOpen = isWindowSizeTabletOrMobile && isViewingAnnotations;
 
   return (
     <div className="edit-page">
@@ -83,7 +85,7 @@ export function EditPage() {
             setActiveAnnotationId={setActiveAnnotationId}
           />
         )}
-        {/* <ImageInfo /> */}
+        {(!isWindowSizeTabletOrMobile || !mobileAnnotationsOpen) && <ImageInfo />}
       </div>
     </div>
   );

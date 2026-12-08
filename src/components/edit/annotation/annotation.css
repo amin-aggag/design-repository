@@ -27,9 +27,10 @@
   touch-action: none;
   display: flex;
   padding: 0;
-  transition: width var(--duration) ease-out, background 80ms ease-out;
+  transition: width var(--duration) ease-out, background 80ms ease-out, outline 160ms ease-out;
 
   box-shadow: 0px 1px 2px hsla(from var(--text) h s l / 0.2);
+  outline: 2px solid transparent;
 
   @starting-style {
     width: 0px;
@@ -52,7 +53,7 @@
 }
 
 .annotation-handle.is-active {
-  outline: 2px solid yellow;
+  outline: 2px solid hsl(from var(--accent) h s 85%);
 }
 
 .annotation-body {

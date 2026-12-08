@@ -16,7 +16,7 @@
   --hover-expand-delay: 80ms;
 
   /* narrow enough when not searching to stay hidden behind the searchbar */
-  --hidden-width: 10%;
+  --hidden-width: 5%;
   --searching-width: 50%;
   --width-transition-duration: 80ms;
 
