@@ -13,7 +13,7 @@
   --hidden-extra-tuck: 12px;
 
   /* stops the history popping up when the mouse just passes over it */
-  --hover-expand-delay: 80ms;
+  --hover-expand-delay: 100ms;
 
   /* narrow enough when not searching to stay hidden behind the searchbar */
   --hidden-width: 5%;
@@ -136,17 +136,17 @@
 
 .up-icon-wrapper {
   background: hsl(from var(--secondary) h s 80%);
-  width: 0px;
+  width: 10px;
   padding: 0px;
   margin-inline: auto;
   display: flex;
   justify-content: center;
-  top: 15px;
+  top: 20px;
   position: relative;
   border-top-left-radius: 32px;
   border-top-right-radius: 32px;
   corner-shape: squircle;
-  transition: all 180ms ease-out;
+  transition: opacity, width 180ms ease-out;
   margin-inline: auto;
 
   svg {

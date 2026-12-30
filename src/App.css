@@ -132,6 +132,22 @@ Final colour scheme (which is the one from above):
   box-sizing: border-box;
 }
 
+button {
+  font: unset;
+}
+
+a {
+  font: unset;
+  text-decoration: unset;
+  color: unset;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
 html,
 body,
 #root {
