@@ -3,12 +3,14 @@ import { SearchIcon } from "../../icons/SearchIcon";
 import "./searchbar.css";
 import { Kbd } from "../kbd/Kbd";
 import { useSearch } from "../search-context/searchContext";
+import { useTabletOrMobileQuery } from "../../utils/useTabletOrMobileQuery";
 
 export function Searchbar() {
   const { isSearching, setIsSearching, searchQuery, setSearchQuery } =
     useSearch();
 
   const searchbarRef = React.useRef<HTMLDivElement>(null);
+  const isTabletOrMobile = useTabletOrMobileQuery();
 
   React.useEffect(() => {
     const onCtrlKPress = (e: KeyboardEvent) => {
@@ -80,7 +82,7 @@ export function Searchbar() {
           <span className="search-text">Search</span>
         )}
       </div>
-      <Kbd keyName={!isSearching ? "CTRL + K" : "ESC"} />
+      {!isTabletOrMobile && <Kbd keyName={!isSearching ? "CTRL + K" : "ESC"} />}
     </div>
   );
 }
